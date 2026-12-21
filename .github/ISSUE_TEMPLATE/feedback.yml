@@ -1,0 +1,19 @@
+name: Feedback / Issue
+description: 反馈协议、指南或模板中的问题、错漏或改进建议
+title: "[Feedback] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: 涉及文件
+      placeholder: 例如：docs/swarm-workflow-playbook.md
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题描述或改进建议
+      description: 请说明遇到的问题、复现方式（如果是在 Antigravity 执行协议时触发）或修改建议。
+    validations:
+      required: true

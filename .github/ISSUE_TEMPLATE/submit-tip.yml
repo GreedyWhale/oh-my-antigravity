@@ -1,0 +1,36 @@
+name: Share a Tip / Playbook / Skill Idea
+description: 分享一条实用的 Antigravity 技巧、工作流协议或希望补充的主题
+title: "[Tip] "
+labels: ["enhancement", "documentation"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 内容类型
+      options:
+        - Agent 执行协议 (Playbook)
+        - 人类实战指南 / 技巧 (Guide / Tip)
+        - Starter 模板 (Template)
+        - Antigravity Skill
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解决什么痛点？
+      description: 描述在什么项目规模或场景下会遇到这个问题。
+      placeholder: 例如：多模块仓库并行开发时，Worker 容易各自封装请求逻辑……
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 实践方案 / 建议内容
+      description: 贴出你验证有效的做法、Prompt 模板、规则片段或参考思路。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 适用边界与注意事项（可选）
+      description: 在什么场景下不适用，或有哪些前提条件？
