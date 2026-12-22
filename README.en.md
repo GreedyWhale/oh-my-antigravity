@@ -37,6 +37,7 @@ Ad-hoc prompting works fine on standalone scripts, but breaks down quickly on **
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | Protocol | **Agents (Primary)** / Operator | Strict RFC-2119 multi-agent execution protocol (`/grill-me` → `/plan` → `/swarm`), loaded on demand |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | Guide (ZH) | **Human Developers** | Deep-dive explanation of Wave W0–W3, workspace isolation, `@verifier` audits, and real-world pitfalls |
 | [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | Global Rule | **Agents (Always-On)** | Highest-priority communication & anti-drift rules (6 rules): override English skill boilerplate, zero-fact-loss plain Chinese, no cryptic literal translations or buzzwords, single unambiguous recommendation, zero apologies on correction |
+| [`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md) | Global Rule | **Agents (Always-On)** | Cross-session, subagent, `/swarm`, and automation prompt discipline: verify real docs before drafting, mandate explicit mode, verification commands, write-path whitelist, and halt rules |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter Template | **Repository Root** | Progressive-disclosure root `AGENTS.md` template (strictly ≤ 100 lines) |
 
 ---
@@ -60,13 +61,15 @@ curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/templates/AGENTS.md \
   -o AGENTS.md
 
-# Optional: fetch the always-on communication & collaboration guardrails rule
+# Optional: fetch always-on rules for project-level or global use
 mkdir -p .agents/rules
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/communication-guardrails.md \
   -o .agents/rules/communication-guardrails.md
+curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/handoff-prompt-discipline.md \
+  -o .agents/rules/handoff-prompt-discipline.md
 ```
 
-> 💡 To apply the communication guardrails globally across **all workspaces**, paste the contents of [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) into your Antigravity User Rules (or `~/.gemini/config/rules/`).
+> 💡 To apply these rules globally across **all workspaces**, paste [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) and [`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md) into your Antigravity User Rules (or `~/.gemini/config/rules/`).
 
 ### 2. Customize `AGENTS.md`
 
@@ -164,7 +167,8 @@ oh-my-antigravity/
 │   └── guides/
 │       └── swarm-workflow-guide.md        # [Human Guide] Practical Walkthrough (ZH)
 ├── rules/
-│   └── communication-guardrails.md        # [Global Rule] Communication & Anti-Drift Rules
+│   ├── communication-guardrails.md        # [Global Rule] Communication & Anti-Drift Rules
+│   └── handoff-prompt-discipline.md       # [Global Rule] Handoff & Automation Prompt Discipline
 └── templates/
     └── AGENTS.md                          # [Starter Template] Minimal root AGENTS.md
 ```
@@ -176,6 +180,7 @@ oh-my-antigravity/
 - [x] Multi-Agent Engineering Execution Protocol (`/grill-me` → `/plan` → `/swarm`) & walkthrough guide
 - [x] Progressive-disclosure root `AGENTS.md` starter template
 - [x] Always-on communication & collaboration guardrails ([`rules/communication-guardrails.md`](./rules/communication-guardrails.md))
+- [x] Cross-session & automation handoff prompt discipline ([`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md))
 - [ ] Drop-in Antigravity **Skills** collection (`.agents/skills/<name>/SKILL.md`)
 - [ ] Reusable **Rules & Hooks** templates (module boundary enforcement, security gates, isolated test harnesses)
 - [ ] Context hygiene, model tiering, and quota optimization notes

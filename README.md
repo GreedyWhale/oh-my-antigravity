@@ -37,6 +37,7 @@
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | 工程协议 | **Agent（主）** / 人类触发 | `/grill-me` → `/plan` → `/swarm` 多 Agent 协同执行的完整 RFC-2119 协议（按需 `@` 引用） |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | 实战指南 | **人类开发者** | 深度拆解波次模型（W0–W3）、隔离原则、`@verifier` 独立验收与常见踩坑避雷 |
 | [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | 全局规则 | **Agent（常驻生效）** | 最高优先级沟通与防漂移规范（6 条规则）：防 Skill 模板劫持、零事实丢失的大白话表达、拒绝生硬直译与装腔黑话、只给唯一推荐、纠错零道歉直奔根因 |
+| [`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md) | 全局规则 | **Agent（常驻生效）** | 跨会话 / 子代理 / `/swarm` / 自动化交接提示词规范：先查真实文档再写指令、强制写明模式、校验命令、可写白名单与遇歧义熔断规则 |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter 模板 | **项目根目录** | 符合渐进披露原则（≤ 100 行）的项目级 `AGENTS.md` 最小化起手模板 |
 
 > 💡 **为什么协议用英文、指南用中文？**
@@ -63,13 +64,15 @@ curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/templates/AGENTS.md \
   -o AGENTS.md
 
-# 可选：下载「防失控协作与沟通规范」作为项目级或全局常驻规则
+# 可选：下载常驻规则作为项目级或全局规则
 mkdir -p .agents/rules
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/communication-guardrails.md \
   -o .agents/rules/communication-guardrails.md
+curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/handoff-prompt-discipline.md \
+  -o .agents/rules/handoff-prompt-discipline.md
 ```
 
-> 💡 如果希望「防失控协作与沟通规范」在**所有项目**全局生效，可直接将 [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) 的内容粘贴到 Antigravity 的全局规则（User Rules / `~/.gemini/config/rules/`）中。
+> 💡 如果希望这两条规则在**所有项目**全局生效，可直接将 [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) 与 [`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md) 的内容粘贴到 Antigravity 的全局规则（User Rules / `~/.gemini/config/rules/`）中。
 
 ### 2. 适配你的 `AGENTS.md`
 
@@ -171,7 +174,8 @@ oh-my-antigravity/
 │   └── guides/
 │       └── swarm-workflow-guide.md        # [人类指南] 多 Agent 协同工作流实战解读
 ├── rules/
-│   └── communication-guardrails.md        # [全局规则] 防失控协作与沟通规范
+│   ├── communication-guardrails.md        # [全局规则] 最高优先级沟通与防漂移规范
+│   └── handoff-prompt-discipline.md       # [全局规则] 跨会话与自动化交接提示词规范
 └── templates/
     └── AGENTS.md                          # [起手模板] 项目根 AGENTS.md 精简模板
 ```
@@ -185,6 +189,7 @@ oh-my-antigravity/
 - [x] 多 Agent 工程执行协议（`/grill-me` → `/plan` → `/swarm`）与人类实战指南
 - [x] 符合渐进披露规范的 `AGENTS.md` Starter 模板
 - [x] 防失控协作与沟通全局规则（[`rules/communication-guardrails.md`](./rules/communication-guardrails.md)）
+- [x] 跨会话与自动化交接提示词规范（[`rules/handoff-prompt-discipline.md`](./rules/handoff-prompt-discipline.md)）
 - [ ] 可直接放入 `.agents/skills/` 的标准 Antigravity **Skills** 合集
 - [ ] 常见工程场景的 **Rules / Hooks** 配置模板（边界检查、安全门禁、测试隔离）
 - [ ] 上下文管理、Model 分层选型与 Token/配额优化实战笔记
