@@ -36,7 +36,7 @@ Ad-hoc prompting works fine on standalone scripts, but breaks down quickly on **
 | :--- | :--- | :--- | :--- |
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | Protocol | **Agents (Primary)** / Operator | Strict RFC-2119 multi-agent execution protocol (`/grill-me` → `/plan` → `/swarm`), loaded on demand |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | Guide (ZH) | **Human Developers** | Deep-dive explanation of Wave W0–W3, workspace isolation, `@verifier` audits, and real-world pitfalls |
-| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | Global Rule (ZH) | **Agents (Always-On)** | Anti-drift communication & collaboration guardrails: plain language, high-leverage questions only, sensible defaults for trivia, concise chat vs. detailed docs |
+| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | Global Rule | **Agents (Always-On)** | Highest-priority communication & anti-drift rules (6 rules): override English skill boilerplate, zero-fact-loss plain Chinese, no cryptic literal translations or buzzwords, single unambiguous recommendation, zero apologies on correction |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter Template | **Repository Root** | Progressive-disclosure root `AGENTS.md` template (strictly ≤ 100 lines) |
 
 ---
@@ -164,7 +164,7 @@ oh-my-antigravity/
 │   └── guides/
 │       └── swarm-workflow-guide.md        # [Human Guide] Practical Walkthrough (ZH)
 ├── rules/
-│   └── communication-guardrails.md        # [Global Rule] Anti-Drift Communication Guardrails (ZH)
+│   └── communication-guardrails.md        # [Global Rule] Communication & Anti-Drift Rules
 └── templates/
     └── AGENTS.md                          # [Starter Template] Minimal root AGENTS.md
 ```

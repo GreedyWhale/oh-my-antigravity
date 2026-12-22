@@ -36,7 +36,7 @@
 | :--- | :--- | :--- | :--- |
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | 工程协议 | **Agent（主）** / 人类触发 | `/grill-me` → `/plan` → `/swarm` 多 Agent 协同执行的完整 RFC-2119 协议（按需 `@` 引用） |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | 实战指南 | **人类开发者** | 深度拆解波次模型（W0–W3）、隔离原则、`@verifier` 独立验收与常见踩坑避雷 |
-| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | 全局规则 | **Agent（常驻生效）** | 防失控协作与沟通规范：说人话、只问关键方向题、琐事默认稳妥处理、对话简短不抛长文档 |
+| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | 全局规则 | **Agent（常驻生效）** | 最高优先级沟通与防漂移规范（6 条规则）：防 Skill 模板劫持、零事实丢失的大白话表达、拒绝生硬直译与装腔黑话、只给唯一推荐、纠错零道歉直奔根因 |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter 模板 | **项目根目录** | 符合渐进披露原则（≤ 100 行）的项目级 `AGENTS.md` 最小化起手模板 |
 
 > 💡 **为什么协议用英文、指南用中文？**

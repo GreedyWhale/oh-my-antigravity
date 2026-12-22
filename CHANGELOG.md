@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
-- Always-on communication & collaboration guardrails rule (`rules/communication-guardrails.md`).
+- Highest-priority user-facing communication & anti-drift rules (`rules/communication-guardrails.md`), covering 6 rules: display override against skill boilerplate, zero-fact-loss plain Chinese, terminology vs. buzzword discipline, single unambiguous recommendation, root-cause-first corrections, and Bad-vs-Good self-check.
 - Bilingual repository homepage (`README.md` in Chinese and `README.en.md` in English) with workflow Mermaid diagram, quick start commands, and Antigravity mode cheatsheet.
 - Human-facing walkthrough guide for multi-agent workflows (`docs/guides/swarm-workflow-guide.md`).
 - Progressive-disclosure starter template for project root `AGENTS.md` (`templates/AGENTS.md`).
