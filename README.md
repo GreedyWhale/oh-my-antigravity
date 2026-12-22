@@ -36,6 +36,7 @@
 | :--- | :--- | :--- | :--- |
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | 工程协议 | **Agent（主）** / 人类触发 | `/grill-me` → `/plan` → `/swarm` 多 Agent 协同执行的完整 RFC-2119 协议（按需 `@` 引用） |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | 实战指南 | **人类开发者** | 深度拆解波次模型（W0–W3）、隔离原则、`@verifier` 独立验收与常见踩坑避雷 |
+| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | 全局规则 | **Agent（常驻生效）** | 防失控协作与沟通规范：说人话、只问关键方向题、琐事默认稳妥处理、对话简短不抛长文档 |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter 模板 | **项目根目录** | 符合渐进披露原则（≤ 100 行）的项目级 `AGENTS.md` 最小化起手模板 |
 
 > 💡 **为什么协议用英文、指南用中文？**
@@ -61,7 +62,14 @@ curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/
 # 可选：下载精简的根目录 AGENTS.md 起手模板
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/templates/AGENTS.md \
   -o AGENTS.md
+
+# 可选：下载「防失控协作与沟通规范」作为项目级或全局常驻规则
+mkdir -p .agents/rules
+curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/communication-guardrails.md \
+  -o .agents/rules/communication-guardrails.md
 ```
+
+> 💡 如果希望「防失控协作与沟通规范」在**所有项目**全局生效，可直接将 [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) 的内容粘贴到 Antigravity 的全局规则（User Rules / `~/.gemini/config/rules/`）中。
 
 ### 2. 适配你的 `AGENTS.md`
 
@@ -162,6 +170,8 @@ oh-my-antigravity/
 │   ├── swarm-workflow-playbook.md         # [Agent 协议] 多 Agent 工程执行协议
 │   └── guides/
 │       └── swarm-workflow-guide.md        # [人类指南] 多 Agent 协同工作流实战解读
+├── rules/
+│   └── communication-guardrails.md        # [全局规则] 防失控协作与沟通规范
 └── templates/
     └── AGENTS.md                          # [起手模板] 项目根 AGENTS.md 精简模板
 ```
@@ -174,6 +184,7 @@ oh-my-antigravity/
 
 - [x] 多 Agent 工程执行协议（`/grill-me` → `/plan` → `/swarm`）与人类实战指南
 - [x] 符合渐进披露规范的 `AGENTS.md` Starter 模板
+- [x] 防失控协作与沟通全局规则（[`rules/communication-guardrails.md`](./rules/communication-guardrails.md)）
 - [ ] 可直接放入 `.agents/skills/` 的标准 Antigravity **Skills** 合集
 - [ ] 常见工程场景的 **Rules / Hooks** 配置模板（边界检查、安全门禁、测试隔离）
 - [ ] 上下文管理、Model 分层选型与 Token/配额优化实战笔记

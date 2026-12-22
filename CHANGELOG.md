@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Always-on communication & collaboration guardrails rule (`rules/communication-guardrails.md`).
 - Bilingual repository homepage (`README.md` in Chinese and `README.en.md` in English) with workflow Mermaid diagram, quick start commands, and Antigravity mode cheatsheet.
 - Human-facing walkthrough guide for multi-agent workflows (`docs/guides/swarm-workflow-guide.md`).
 - Progressive-disclosure starter template for project root `AGENTS.md` (`templates/AGENTS.md`).

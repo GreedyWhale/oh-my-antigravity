@@ -12,6 +12,7 @@
 | :--- | :--- | :--- |
 | `docs/<name>-playbook.md` | **面向 Agent 的执行协议**（按需 `@` 引用） | 推荐英文 RFC-2119 风格（`MUST` / `MUST NOT` / `SHOULD`），高信噪比、无废话、有明确 Exit Gate |
 | `docs/guides/<name>-guide.md` | **面向人类的指南与深度解读** | 解释原理、适用边界、实操步骤与踩坑案例；不逐行复述协议正文，统一引用协议为单一事实来源 |
+| `rules/<name>.md` | **常驻行为与协作规则**（可直接放入 `.agents/rules/` 或全局规则） | 极简高密度、零废话，不含安装说明等干扰 Agent 上下文的文字 |
 | `templates/` | **开箱即用的项目配置文件模板** | 精简、带清晰占位符（如 `AGENTS.md` 模板需严格控制在 100 行以内） |
 | `skills/<skill-name>/SKILL.md` | **标准 Antigravity Skill**（未来扩展） | 遵循 Antigravity Skill 规范：含 YAML frontmatter（`name`、`description`），可直接复制到项目的 `.agents/skills/` 中使用 |
 

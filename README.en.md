@@ -36,6 +36,7 @@ Ad-hoc prompting works fine on standalone scripts, but breaks down quickly on **
 | :--- | :--- | :--- | :--- |
 | [`docs/swarm-workflow-playbook.md`](./docs/swarm-workflow-playbook.md) | Protocol | **Agents (Primary)** / Operator | Strict RFC-2119 multi-agent execution protocol (`/grill-me` → `/plan` → `/swarm`), loaded on demand |
 | [`docs/guides/swarm-workflow-guide.md`](./docs/guides/swarm-workflow-guide.md) | Guide (ZH) | **Human Developers** | Deep-dive explanation of Wave W0–W3, workspace isolation, `@verifier` audits, and real-world pitfalls |
+| [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) | Global Rule (ZH) | **Agents (Always-On)** | Anti-drift communication & collaboration guardrails: plain language, high-leverage questions only, sensible defaults for trivia, concise chat vs. detailed docs |
 | [`templates/AGENTS.md`](./templates/AGENTS.md) | Starter Template | **Repository Root** | Progressive-disclosure root `AGENTS.md` template (strictly ≤ 100 lines) |
 
 ---
@@ -58,7 +59,14 @@ curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/
 # Optional: fetch the minimal root AGENTS.md starter template
 curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/templates/AGENTS.md \
   -o AGENTS.md
+
+# Optional: fetch the always-on communication & collaboration guardrails rule
+mkdir -p .agents/rules
+curl -fsSL https://raw.githubusercontent.com/GreedyWhale/oh-my-antigravity/main/rules/communication-guardrails.md \
+  -o .agents/rules/communication-guardrails.md
 ```
+
+> 💡 To apply the communication guardrails globally across **all workspaces**, paste the contents of [`rules/communication-guardrails.md`](./rules/communication-guardrails.md) into your Antigravity User Rules (or `~/.gemini/config/rules/`).
 
 ### 2. Customize `AGENTS.md`
 
@@ -155,6 +163,8 @@ oh-my-antigravity/
 │   ├── swarm-workflow-playbook.md         # [Agent Protocol] Multi-Agent Execution Protocol
 │   └── guides/
 │       └── swarm-workflow-guide.md        # [Human Guide] Practical Walkthrough (ZH)
+├── rules/
+│   └── communication-guardrails.md        # [Global Rule] Anti-Drift Communication Guardrails (ZH)
 └── templates/
     └── AGENTS.md                          # [Starter Template] Minimal root AGENTS.md
 ```
@@ -165,6 +175,7 @@ oh-my-antigravity/
 
 - [x] Multi-Agent Engineering Execution Protocol (`/grill-me` → `/plan` → `/swarm`) & walkthrough guide
 - [x] Progressive-disclosure root `AGENTS.md` starter template
+- [x] Always-on communication & collaboration guardrails ([`rules/communication-guardrails.md`](./rules/communication-guardrails.md))
 - [ ] Drop-in Antigravity **Skills** collection (`.agents/skills/<name>/SKILL.md`)
 - [ ] Reusable **Rules & Hooks** templates (module boundary enforcement, security gates, isolated test harnesses)
 - [ ] Context hygiene, model tiering, and quota optimization notes
