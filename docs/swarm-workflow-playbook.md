@@ -1,5 +1,6 @@
 # Multi-Agent Engineering Execution Protocol (`/grill-me` → `/plan` → `/swarm`)
 
+**Scope**: Standalone / **non-BMAD projects only**. In repositories managed by BMAD (`_bmad/` present), follow BMAD's native workflow instead and do NOT load this protocol (use root `AGENTS.md` for project invariants).
 **Audience**: Coding Agents (Primary) & Human Operator (Trigger / Approval only).
 **Objective**: Maximize long-term codebase quality, architectural integrity, and defect prevention across large multi-module repositories.
 **Normative Keywords**: `MUST`, `MUST NOT`, `SHOULD` follow RFC-2119 strictness.
@@ -27,16 +28,16 @@ Large repositories `MUST` progress via four distinct wave types:
 
 | Wave Type | Concurrency | Scope & Invariants |
 | :--- | :--- | :--- |
-| **W0: Foundation & Walking Skeleton** | Single-agent (`MUST NOT` use `/swarm`) | Core domain schema, auth/error/logging framework, mechanical lint/type gates, isolated test harness, plus **1 end-to-end vertical slice** validating the full stack before scaling out. |
+| **W0: Foundation & Walking Skeleton** | Single-agent (`MUST NOT` use `/swarm`) | Core domain schema, error/logging (and auth if applicable) framework, mechanical lint/type gates, isolated test harness, plus **1 end-to-end vertical slice** validating the full stack before scaling out. |
 | **W1: Feature Delivery** | Single-agent or `/swarm` | Strategy selected by module nature: **Backend-first** for multi-consumer or high-consistency domain engines (billing, permissions, core workflows); **Vertical slice** for UI/interaction-driven features where UI shape determines API contracts. |
 | **W2: Consolidation Refactor** | Single-agent (`MUST NOT` use `/swarm`) | Triggered every 2–3 feature waves. Zero new features. Extract logic/UI duplicated >= 2 times into deep shared modules, migrate callers, update local `index.ts` exports. |
 | **W3: Schema / Contract Migration** | Single-agent (`MUST NOT` use `/swarm`) | Any breaking or shared contract/DB schema change. `MUST` use **Expand-Contract** (additive compatible change → migrate callers → remove legacy fields) and pass full regression before resuming parallel waves. |
 
-### 1.2 Mode Selection Rules
+### 1.2 Mode Selection & Mandatory `/swarm` Admission Gate
 - **Single-agent**: W0, W2, W3, 0→1 domain exploration, shared infrastructure edits.
 - **`/grill-me`**: Ambiguous requirements, contradictory upstream specs, unsettled architectural trade-offs.
 - **`/plan`**: Complex multi-file changes requiring explicit boundary review before code generation.
-- **`/swarm`**: Strictly limited to tasks with (a) stable shared contracts, (b) physically disjoint file/directory ownership, and (c) automated verification commands. `MUST NOT` invoke `/swarm` for deep refactoring, DB migrations, or debugging concurrency/performance issues.
+- **`/swarm` Admission Gate**: Strictly limited to tasks with (a) stable shared contracts, (b) physically disjoint file/directory ownership, and (c) automated verification commands. If the operator requests `/swarm` for W0, W2, W3, deep refactoring, DB migrations, unresolved specs, or concurrency/performance debugging, the agent `MUST` refuse parallel execution, state why in plain language, and propose single-agent execution instead.
 - **`/boost`**: Deep single-problem investigation (race conditions, memory leaks, algorithmic or performance regressions).
 - **`/teamwork`**: Multi-day, multi-milestone greenfield or migration programs requiring milestone audit gates.
 
@@ -62,7 +63,7 @@ Agents initializing a repository `MUST` establish these invariants before any pa
 - Verify: `<typecheck> && <lint> && <test> && <build>`
 
 ## Invariants
-- Security (Secure-by-Default): All endpoints MUST use `<routeFactory>` with explicit auth/tenant policy. Never leak stack traces or secrets.
+- Security (Tailor to Project): Never leak stack traces or secrets. [If auth/multi-tenancy applies: All endpoints MUST use `<routeFactory>` with explicit auth/tenant policy.]
 - No Duplication: Never use raw `fetch` or re-implement existing UI/domain primitives inside feature modules.
 - Parallel Boundaries: During `/swarm`, workers MUST NOT edit `docs/spec.md`, shared contracts, DB migrations, or global entrypoints.
 - Circuit Breaker: If the same error fails after 2 fix attempts, STOP and escalate root cause to `@coordinator` / operator.
@@ -79,7 +80,7 @@ Agents initializing a repository `MUST` establish these invariants before any pa
 - Convert architectural boundaries into deterministic checks rather than prose rules:
   - Strict static typing (`strict: true` / `pyright` strict).
   - Module boundary & import linting (e.g., `eslint-plugin-boundaries`, `dependency-cruiser`, banned raw-`fetch` rules).
-  - Secure-by-default middleware/route factories enforcing auth, tenant scoping, input schema validation, and error sanitization at compile/runtime.
+  - Secure-by-default middleware/route factories enforcing input schema validation, error sanitization, and (when auth/multi-tenancy applies) explicit auth/tenant scoping at compile/runtime.
 - **Documentation Scope**: Keep code/types/OpenAPI/`index.ts` as source of truth for signatures. Restrict manual docs to `GLOSSARY.md` (domain terms) and `docs/adr/` (irreversible trade-offs).
 
 ### 2.3 Parallel-Safe Test Infrastructure
@@ -111,28 +112,29 @@ Agents initializing a repository `MUST` establish these invariants before any pa
 - **Exit Gate**: Baseline verification command passes with 0 errors; clean `git commit` recorded.
 
 ### Phase 3: Parallel Execution & Independent Verification (`/swarm`)
-- **Precondition**: Clean git working tree on baseline commit; shared contracts built and read-only.
+- **Precondition**: Clean git working tree on baseline commit; shared contracts built and read-only; Admission Gate passed.
 - **Sizing & Workspace Rules**:
-  - Start with 2–3 parallel workers + 1 `@verifier` until codebase conventions stabilize; scale up to 4–6 workers only for highly regular, disjoint modules.
-  - Use `workspace: "share"` when VCS isolation is available. When running in `workspace: "inherit"`, enforce: (a) 100% disjoint directories, (b) no concurrent rebuilds of shared packages, (c) workers `MUST NOT` run `git add`/`git commit`.
+  - Cap parallel write workers at **2–4 per wave** (+ 1 read-only `@verifier`). Split larger scopes into sequential waves rather than spawning 5+ concurrent writers.
+  - All write workers `MUST` use `workspace: "share"` (or `"branch"`). Restrict `workspace: "inherit"` strictly to read-only roles (e.g., `@verifier`, researchers) or non-VCS directories.
   - Assign models by task tier: high-reasoning model for coordinator & `@verifier`; lighter/faster models permitted for well-scoped, repetitive leaf modules.
 - **Worker Brief Invariants**:
   - Reference `docs/spec.md` and shared contracts as single source of truth.
   - Explicitly state owned directory, forbidden files, exact exported signatures, required unit test scope, and the 2-attempt circuit breaker rule.
 - **Integration & `@verifier` Audit Protocol**:
-  - Coordinator integrates all completed modules into shared entrypoints (`app.ts`, root routers, etc.).
+  - Coordinator integrates all completed worker branches/changes into shared entrypoints (`app.ts`, root routers, etc.) **before** terminating any worker.
   - Independent `@verifier` (read-only) `MUST` audit:
     1. **Boundary compliance**: `git status` / `git diff` confirms zero unauthorized edits to forbidden shared files.
     2. **Anti-duplication**: Flag `Duplicated Code` across modules/pages; reject if existing shared primitives were re-implemented.
     3. **Test integrity (Anti-Fake-Green)**: Confirm test count increased proportionally, no prior assertions were weakened/deleted in diff, assertions derive from `docs/spec.md` rather than mirroring buggy implementation, and at least one unmocked cross-module integration/E2E path passes.
     4. **Full suite**: Execute canonical `typecheck && lint && test && build`.
   - Defects `MUST` be routed directly to the owning `@worker` on the board until `@verifier` signs off with 0 defects.
-- **Failure Recovery**:
-  - Single worker drift: steer via `@worker` or `kill` and re-assign cleanly.
+- **Failure Recovery & Cleanup Order**:
+  - Single worker drift or minor operator UAT feedback: steer via owning `@worker` or a targeted single-agent fix; do NOT discard healthy parallel work.
   - Wave-level failure or merge corruption: abort and restore via `git reset --hard <wave-baseline-commit>`. Never patch on top of corrupted parallel output.
+  - **Mandatory Cleanup Order**: Merge worker changes into coordinator workspace → pass full verification → terminate completed workers (`kill`). `MUST NOT` call `kill` on a `share`/`branch` worker before its work is merged.
 - **Delivery Output (Required Before Commit)**:
   - Coordinator outputs a <= 1-screen structured delivery summary containing: (1) updated module/data-flow map, (2) 1–3 concrete operator verification steps (UI path or CLI command), (3) explicit list of remaining limitations/risks.
-  - Wait for operator confirmation before local `git commit`. Never auto-push. Terminate completed workers (`kill`) and start a fresh session or `/compact` at major phase boundaries to prevent context degradation.
+  - Wait for operator confirmation before local `git commit`. Never auto-push. Start a fresh session or `/compact` at major phase boundaries to prevent context degradation.
 
 ### Phase 4: Maintenance & Compounding Quality
 
@@ -154,5 +156,5 @@ Agents initializing a repository `MUST` establish these invariants before any pa
 | **Fake-Green Tests** | Over-mocked unit tests pass while real stack fails; agents weaken failing assertions | Require unmocked integration/E2E tests on critical paths; `@verifier` audits diff for deleted/weakened assertions |
 | **Stale Documentation** | Outdated Markdown misleads agents into generating wrong code | Enforce code/types/`index.ts` as signature truth; convert style/architecture rules into lint gates; limit docs to `GLOSSARY.md` + `ADR` |
 | **State / DB Pollution** | Concurrent migrations or shared test DB cause locks and flaky failures | Serialize all DB migrations; isolate test DB per process/case (schema or transaction rollback); wrap third-party APIs behind Fake Adapters |
-| **Auth / Security Gaps** | Parallel endpoints omit permission/tenant checks (IDOR) or leak internals | Enforce Secure-by-Default route factories & middleware requiring explicit auth policy declarations |
+| **Auth / Security Gaps** | Parallel endpoints omit permission/tenant checks (IDOR) or leak internals | Enforce Secure-by-Default route factories & middleware (when auth applies) and strict error/secret sanitization |
 | **Context Decay & Quota Burn** | Long sessions degrade reasoning; workers loop indefinitely on one error | Reset/compact context at phase boundaries; enforce 2-attempt circuit breaker; tier models by complexity |
