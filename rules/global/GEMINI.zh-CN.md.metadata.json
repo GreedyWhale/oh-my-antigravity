@@ -1,5 +1,5 @@
 {
-  "summary":  "全局英文规则（~/.gemini/config/GEMINI.md，含常态化人机决策边界、破除知识诅咒的具体化沟通规则、多轮分批提问、查实后去重与按需划路径边界的跨会话交接纪律）及全局开口前提醒钩子（~/.gemini/config/hooks.json）的完整中文对照说明副本。",
-  "updatedAt":  "2026-12-23T08:09:29.873213Z",
+  "summary":  "本机全局规则（~/.gemini/config/GEMINI.md）的 1:1 简体中文对照文档，已同步删去对 ego-browser、generative_ui 及系统内置规范的重复摘要。",
+  "updatedAt":  "2026-12-25T02:42:49.774732Z",
   "userFacing":  true
 }
